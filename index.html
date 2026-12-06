@@ -92,6 +92,12 @@
             gap: 25px;
         }
 
+        .temples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
         .game-card {
             background: #141827;
             border: 1px solid #252b40;
@@ -100,10 +106,31 @@
             transition: 0.3s ease;
         }
 
-        .game-card:hover {
+        .game-card:hover,
+        .temple-card:hover {
             transform: translateY(-7px);
             border-color: #8b5cf6;
             box-shadow: 0 12px 35px #0008;
+        }
+
+        .temple-card {
+            background: linear-gradient(145deg, #1a1713, #151827);
+            border: 1px solid #4b3d2c;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .temple-card .game-cover {
+            background: linear-gradient(135deg, #594225, #24324e);
+        }
+
+        .temple-card:nth-child(2) .game-cover {
+            background: linear-gradient(135deg, #31505a, #4a3523);
+        }
+
+        .temple-card:nth-child(3) .game-cover {
+            background: linear-gradient(135deg, #6f2f25, #3d2a50);
         }
 
         .game-cover {
@@ -120,6 +147,10 @@
         }
 
         .game-card:nth-child(3) .game-cover {
+            background: linear-gradient(135deg, #14532d, #164e63);
+        }
+
+        .game-card:nth-child(4) .game-cover {
             background: linear-gradient(135deg, #713f12, #3b1d37);
         }
 
@@ -197,7 +228,7 @@
         <h1>MY <span>ARCADE.</span></h1>
 
         <p class="subtitle">
-            A collection of games, experiments and ideas brought to life through code.
+            A collection of games, experiments and meditative 3D temples brought to life through code.
         </p>
 
         <div class="stats">
@@ -205,6 +236,7 @@
                 <strong id="gameCount">03</strong>
                 Games
             </div>
+            
             <div>
                 <strong>100%</strong>
                 Made with Code
@@ -245,6 +277,18 @@
             </div>
 
             <div class="game-card">
+                <div class="game-cover">🛡️</div>
+                <div class="game-info">
+                    <h3>AEGIS: FRONTIER ZERO</h3>
+                    <p>Fight across four frontier biomes, eliminate rogue combat bots, and reclaim the relay beacons.</p>
+                    <span class="category">Tactical Shooter</span>
+                    <a class="play-btn" href="aegis-frontier-zero-v1/aegis-vanguard/index.html">
+                        ▶ Play Game
+                    </a>
+                </div>
+            </div>
+
+            <div class="game-card">
                 <div class="game-cover">❌</div>
                 <div class="game-info">
                     <h3>Tic Tac Toe</h3>
@@ -257,6 +301,7 @@
             </div>
 
         </div>
+
     </main>
 
     <footer>

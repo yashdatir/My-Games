@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AEGIS: FRONTIER ZERO — A 3D tactical browser shooter across multi-biome terrains with selectable weapons, intelligent combat bots, and a full mission campaign." />
+  <title>AEGIS: FRONTIER ZERO — 3D Tactical Shooter</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- =========================================================
+       MISSION BRIEFING / TITLE SCREEN
+       ========================================================= -->
+  <div id="briefing-screen">
+    <div class="briefing-container">
+      <header class="briefing-header">
+        <div class="status-pill">OPERATION: FRONTIER ZERO • 3D TACTICAL SHOOTER • ZERO-BUILD WEBGL</div>
+        <h1>AEGIS: FRONTIER ZERO</h1>
+        <p class="subtitle">Reclaim the Shattered Relay Sectors</p>
+      </header>
+
+      <div class="briefing-grid">
+        <!-- Storyline & Objective -->
+        <section class="panel-card story-panel">
+          <div class="tag">CLASSIFIED BRIEFING // SECTOR 09</div>
+          <h2>The Rogue Sentinel Takeover</h2>
+          <p>
+            On the remote frontier planet <strong>Vespera-IV</strong>, the automated planetary defense network—<strong>Project AEGIS</strong>—suffered a cascading logic corruption during a solar storm.
+            Its autonomous security frames (<strong>Unit-7 Recon Drones, Heavy Bastion Enforcers, and Long-Range Sniper Turrets</strong>) locked down all four planetary relay beacons.
+          </p>
+          <p>
+            Deployed as Vanguard Commander <strong>Kaelen</strong>, you must drop onto the multi-biome frontier, fight across <strong>Verdant Valleys, Scorched Red Dunes, Alpine Snow Peaks, and Obsidian Volcanic Ridges</strong>, eliminate all <strong>24 Rogue Bots</strong>, and capture the <strong>4 Relay Beacons</strong> to restore orbital control.
+          </p>
+
+          <div class="objectives-box">
+            <div class="obj-item">🎯 <strong>Primary Objective 1:</strong> Eliminate all 24 Rogue Combat Bots across the 4 terrain sectors.</div>
+            <div class="obj-item">📡 <strong>Primary Objective 2:</strong> Stand inside all 4 Relay Beacons after clearing nearby hostiles to hack &amp; secure them.</div>
+          </div>
+
+          <div class="action-bar">
+            <button id="deploy-btn" class="deploy-btn">▶ DEPLOY TO VESPERA-IV</button>
+            <button id="controls-toggle-btn" class="ghost-btn">CONTROLS &amp; TACTICS</button>
+          </div>
+
+          <div id="controls-drawer" class="controls-drawer">
+            <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move • <kbd>Shift</kbd> Sprint • <kbd>Space</kbd> Jump Jet</div>
+            <div><kbd>Mouse</kbd> Aim &amp; Look • <kbd>Left Click</kbd> Fire • <kbd>Right Click</kbd> Sniper/Tactical Zoom</div>
+            <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> Switch Weapons • <kbd>R</kbd> Reload • <kbd>M</kbd> Tactical Map</div>
+          </div>
+        </section>
+
+        <!-- Pre-Drop Loadout Preview -->
+        <aside class="panel-card arsenal-panel">
+          <div class="tag amber">VANGUARD ARMORY (ALL UNLOCKED)</div>
+          <h3>4 Selectable Weapons</h3>
+          <p class="armory-note">Switch weapons anytime mid-combat using keys <kbd>1</kbd>–<kbd>4</kbd> or your mouse scroll wheel.</p>
+
+          <div class="weapon-preview-list">
+            <div class="wp-card">
+              <div class="wp-head"><span class="wp-key">[1]</span> <strong>VX-7 Pulse Rifle</strong> <span class="wp-role">ASSAULT</span></div>
+              <p>Balanced full-auto plasma carbine. Reliable accuracy at medium range. (30 rnd mag)</p>
+            </div>
+            <div class="wp-card">
+              <div class="wp-head"><span class="wp-key">[2]</span> <strong>SG-12 Scattergun</strong> <span class="wp-role">CLOSE QUARTERS</span></div>
+              <p>Fires an 8-pellet high-impact spread. Devastating against rushing Recon Bots. (8 shells)</p>
+            </div>
+            <div class="wp-card">
+              <div class="wp-head"><span class="wp-key">[3]</span> <strong>SR-90 Rail Sniper</strong> <span class="wp-role">LONG RANGE</span></div>
+              <p>Hyper-velocity rail slug with 2.4x Right-Click scope zoom. One-shots Recon bots. (5 rnd mag)</p>
+            </div>
+            <div class="wp-card">
+              <div class="wp-head"><span class="wp-key">[4]</span> <strong>PL-4 Plasma Launcher</strong> <span class="wp-role">HEAVY AOE</span></div>
+              <p>Launches explosive arc-plasma orbs that shatter Heavy Bastion armor plating. (4 orbs)</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       IN-GAME TACTICAL HUD
+       ========================================================= -->
+  <div id="game-hud" style="display: none;">
+    <!-- Dynamic Crosshair + Hitmarker -->
+    <div id="crosshair">
+      <span class="ch-line top"></span>
+      <span class="ch-line bottom"></span>
+      <span class="ch-line left"></span>
+      <span class="ch-line right"></span>
+      <span id="hitmarker">✕</span>
+    </div>
+
+    <!-- Top-Left: Mission Telemetry -->
+    <div id="hud-top-left" class="hud-glass">
+      <div class="hud-header">
+        <span class="sector-badge" id="biome-badge">VERDANT VALLEY</span>
+        <h2>AEGIS // FRONTIER ZERO</h2>
+        <button id="audio-btn" class="mini-btn" title="Toggle Synth Audio (N)">SFX ON</button>
+        <button id="map-btn" class="mini-btn" title="Tactical Map (M)">MAP</button>
+      </div>
+
+      <div class="metric-row">
+        <span>HOSTILES REMAINING</span>
+        <strong id="bots-remaining" class="danger-txt">24 / 24</strong>
+      </div>
+      <div class="metric-row">
+        <span>RELAYS SECURED</span>
+        <strong id="relays-secured" class="cyan-txt">0 / 4</strong>
+      </div>
+      <div class="metric-row">
+        <span>NEAREST OBJECTIVE</span>
+        <strong id="nearest-obj">Alpha Relay (140m)</strong>
+      </div>
+
+      <div class="bars-block">
+        <div class="bar-label"><span>KINETIC SHIELD</span><span id="shield-val">100</span></div>
+        <div class="bar-track"><div id="shield-fill"></div></div>
+
+        <div class="bar-label" style="margin-top:6px;"><span>SUIT INTEGRITY (HP)</span><span id="hp-val">100</span></div>
+        <div class="bar-track"><div id="hp-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Top-Center: Killfeed / Tactical Alerts -->
+    <div id="tactical-banner" class="hud-glass"></div>
+
+    <!-- Bottom-Left: Tactical Radar -->
+    <div id="radar-wrap">
+      <canvas id="radar-canvas" width="164" height="164"></canvas>
+      <div class="radar-tag">TACTICAL RADAR</div>
+    </div>
+
+    <!-- Bottom-Right: Weapon Selector & Ammo Counter -->
+    <div id="hud-bottom-right" class="hud-glass">
+      <div class="ammo-readout">
+        <div>
+          <div id="weapon-name">VX-7 PULSE RIFLE</div>
+          <div id="reload-status">READY</div>
+        </div>
+        <div class="ammo-numbers">
+          <span id="ammo-curr">30</span><span class="ammo-sep">/</span><span id="ammo-max">30</span>
+        </div>
+      </div>
+
+      <div class="weapon-slots">
+        <div class="w-slot active" data-slot="1"><kbd>1</kbd> Pulse Rifle</div>
+        <div class="w-slot" data-slot="2"><kbd>2</kbd> Scattergun</div>
+        <div class="w-slot" data-slot="3"><kbd>3</kbd> Rail Sniper</div>
+        <div class="w-slot" data-slot="4"><kbd>4</kbd> Plasma AOE</div>
+      </div>
+    </div>
+
+    <!-- Tactical Satellite Map Modal (M Key) -->
+    <div id="tac-map-modal">
+      <div class="tac-map-card">
+        <div class="tac-map-head">
+          <div>
+            <h3>VESPERA-IV SATELLITE RECONNAISSANCE</h3>
+            <p>4 Biomes • Red Triangles: Active Bots • Cyan Diamonds: Relay Beacons</p>
+          </div>
+          <button id="close-tac-map" class="mini-btn">CLOSE [M]</button>
+        </div>
+        <canvas id="tac-map-canvas" width="460" height="460"></canvas>
+      </div>
+    </div>
+
+    <!-- Victory / Defeat End Screen -->
+    <div id="end-modal">
+      <div class="end-card">
+        <div id="end-tag" class="tag">OPERATION COMPLETE</div>
+        <h2 id="end-title">FRONTIER LIBERATED!</h2>
+        <p id="end-desc">All rogue AEGIS units have been neutralized and all 4 planetary relays are back under Vanguard control.</p>
+        <div class="end-stats">
+          <div><span>Bots Neutralized</span><strong id="stat-kills">24</strong></div>
+          <div><span>Relays Captured</span><strong id="stat-relays">4 / 4</strong></div>
+          <div><span>Mission Time</span><strong id="stat-time">02:15</strong></div>
+        </div>
+        <button id="restart-mission-btn" class="deploy-btn" style="width:100%; margin-top:16px;">↻ PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./libs/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
